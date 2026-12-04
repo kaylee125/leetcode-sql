@@ -47,3 +47,11 @@ LeetCode 무료 SQL 문제를 하루 한 문제씩 푸는 기록입니다.
 | `mart` | 마트 모델링 관점에서 생각해 볼 질문 |
 
 문제 주소는 `https://leetcode.com/problems/{slug}/` 입니다.
+
+<!---LeetCode Topics Start-->
+# LeetCode Topics
+## Database
+|  |
+| ------- |
+| [1211-queries-quality-and-percentage](https://github.com/kaylee125/leetcode-sql/tree/master/1211-queries-quality-and-percentage) |
+<!---LeetCode Topics End-->
