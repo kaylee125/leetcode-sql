@@ -1,0 +1,53 @@
+name: daily-problem
+
+on:
+  schedule:
+    - cron: '0 23 * * *' # 매일 08:00 KST
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency: daily-problem
+
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: 푼 문제 이슈 닫기, 다음 문제 이슈 열기
+        run: |
+          # LeetHub가 만드는 풀이 폴더: "{번호(0 채움 가능)}-{slug}"
+          solved() { ls -d */ 2>/dev/null | tr -d / | grep -Eqx "0*$1-$2"; }
+
+          # 1) 열린 문제 이슈 중 풀이 폴더가 생긴 것은 닫는다
+          open=0
+          while IFS=$'\t' read -r num id; do
+            slug=$(jq -r --argjson id "$id" '.[] | select(.id == $id) | .slug' problems.json)
+            if [ -n "$slug" ] && solved "$id" "$slug"; then
+              gh issue close "$num" --comment "풀이가 커밋되어 닫습니다."
+            else
+              open=$((open + 1))
+            fi
+          done < <(gh issue list --state open --limit 100 --json number,title \
+            --jq '.[] | select(.title | test("^[0-9]+\\. ")) | [.number, (.title | split(".")[0])] | @tsv')
+
+          # 2) push 때는 닫기만 한다. 안 푼 이슈가 남아 있으면 새로 열지 않는다
+          if [ "$GITHUB_EVENT_NAME" = push ] || [ "$open" -gt 0 ]; then exit 0; fi
+
+          # 3) 아직 풀이 폴더가 없는 첫 문제를 이슈로 연다
+          while IFS=$'\t' read -r id slug; do
+            solved "$id" "$slug" && continue
+            title=$(jq -r --argjson id "$id" '.[] | select(.id == $id) | "\(.id). \(.title)"' problems.json)
+            body=$(jq -r --argjson id "$id" '.[] | select(.id == $id) |
+              "**문제**: https://leetcode.com/problems/\(.slug)/\n\n- 난이도: \(.level)\n- 패턴: \(.pattern)\n- 도메인: \(.domain)\n\n**요약**\n\(.summary)\n\n**마트 관점 질문**\n\(.mart)"' problems.json)
+            gh issue create --title "$title" --body "$body"
+            exit 0
+          done < <(jq -r '.[] | [.id, .slug] | @tsv' problems.json)
+          echo "50문제를 모두 풀었습니다."
