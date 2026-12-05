@@ -55,4 +55,5 @@ LeetCode 무료 SQL 문제를 하루 한 문제씩 푸는 기록입니다.
 |  |
 | ------- |
 | [1211-queries-quality-and-percentage](https://github.com/kaylee125/leetcode-sql/tree/master/1211-queries-quality-and-percentage) |
+| [1633-percentage-of-users-attended-a-contest](https://github.com/kaylee125/leetcode-sql/tree/master/1633-percentage-of-users-attended-a-contest) |
 <!---LeetCode Topics End-->
