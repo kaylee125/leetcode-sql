@@ -5,12 +5,12 @@ LeetCode 무료 SQL 문제를 하루 한 문제씩 푸는 기록입니다.
 
 ## 진행 방식
 
-1. [`problems.json`](problems.json)의 순서대로 하루 한 문제를 LeetCode에서 풉니다.
+1. [`problems.json`](problems.json)의 순서대로 하루 3문제를 LeetCode에서 풉니다.
 2. 통과하면 브라우저 확장 [LeetHub v2](https://github.com/arunbhardwaj/LeetHub-2.0)가 풀이를 이 레포에 자동으로 커밋합니다.
 3. 문제마다 붙어 있는 "마트 관점 질문"을 함께 생각해 봅니다.
 
-매일 08:00(KST)에 GitHub Action이 아직 풀지 않은 첫 문제를 이슈로 열고, 풀이가 커밋되면 그 이슈를 닫습니다.
-전날 문제를 풀지 않았으면 새 이슈를 열지 않습니다.
+매일 08:00(KST)에 GitHub Action이 아직 풀지 않은 첫 3문제를 이슈로 열고, 풀이가 커밋되면 해당 이슈를 닫습니다.
+이미 열린 이슈가 있는 문제는 건너뛰므로, 못 푼 문제가 있어도 매일 새 문제 3개가 열립니다.
 
 ## 문제 선정 기준
 
