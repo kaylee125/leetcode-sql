@@ -61,5 +61,6 @@ LeetCode 무료 SQL 문제를 하루 한 문제씩 푸는 기록입니다.
 | [1211-queries-quality-and-percentage](https://github.com/kaylee125/leetcode-sql/tree/master/1211-queries-quality-and-percentage) |
 | [1581-customer-who-visited-but-did-not-make-any-transactions](https://github.com/kaylee125/leetcode-sql/tree/master/1581-customer-who-visited-but-did-not-make-any-transactions) |
 | [1633-percentage-of-users-attended-a-contest](https://github.com/kaylee125/leetcode-sql/tree/master/1633-percentage-of-users-attended-a-contest) |
+| [1907-count-salary-categories](https://github.com/kaylee125/leetcode-sql/tree/master/1907-count-salary-categories) |
 | [1934-confirmation-rate](https://github.com/kaylee125/leetcode-sql/tree/master/1934-confirmation-rate) |
 <!---LeetCode Topics End-->
